@@ -1,0 +1,15 @@
+import pandas as pd
+df = pd.read_csv("WA_Fn-UseC_-HR-Employee-Attrition.csv")
+print("First 12 rows:")
+print(df.head(12))
+print("Dataset Information:")
+df.info()
+print("Dataset Shape:")
+print(df.shape)
+df = df.dropna()
+df = df.drop_duplicates()
+df = df.loc[:, ~df.columns.str.contains('^Unnamed')]
+df = df.reset_index(drop=True)
+print("Shape after cleaning:", df.shape)
+df.to_csv("cleaned1.csv", index=False)
+print("Cleaned dataset saved successfully!")
